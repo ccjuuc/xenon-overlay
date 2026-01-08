@@ -1,0 +1,24 @@
+source_set("browser") {
+  sources = [
+    "xenon_browser_main_extra_parts.cc",
+    "xenon_browser_main_extra_parts.h",
+    "xenon_manager.cc",
+    "xenon_manager.h",
+    "ui/xenon_app_window.cc",
+    "ui/xenon_app_window.h",
+    "ui/xenon_web_dialog.cc",
+    "ui/xenon_web_dialog.h",
+  ]
+
+  deps = [
+    "//base",
+    "//chrome/browser:browser_process", # For Profile access if needed broadly
+    "//chrome/browser/ui:ui",           # For chrome::ShowWebDialog
+    "//content/public/browser",
+    "//services/network/public/mojom",
+    "//ui/display",
+    "//ui/gfx",
+    "//ui/web_dialogs",                 # For WebDialogDelegate
+    "//xenon_overlay/public/mojom",
+  ]
+}

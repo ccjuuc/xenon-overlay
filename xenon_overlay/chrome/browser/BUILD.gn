@@ -4,21 +4,29 @@ source_set("browser") {
     "xenon_browser_main_extra_parts.h",
     "xenon_manager.cc",
     "xenon_manager.h",
-    "ui/xenon_app_window.cc",
-    "ui/xenon_app_window.h",
+
     "ui/xenon_web_dialog.cc",
     "ui/xenon_web_dialog.h",
+    "ui/webui/xenon_page_handler.cc",
+    "ui/webui/xenon_page_handler.h",
+    "ui/webui/xenon_webui_controller.cc",
+    "ui/webui/xenon_webui_controller.h",
   ]
 
   deps = [
     "//base",
-    "//chrome/browser:browser_process", # For Profile access if needed broadly
-    "//chrome/browser/ui:ui",           # For chrome::ShowWebDialog
+    "//chrome/browser:browser_process",
+    "//chrome/browser/ui:ui",
     "//content/public/browser",
     "//services/network/public/mojom",
+    "//ui/base",
     "//ui/display",
     "//ui/gfx",
-    "//ui/web_dialogs",                 # For WebDialogDelegate
+    "//ui/web_dialogs",
     "//xenon_overlay/public/mojom",
+    "//xenon_overlay/chrome/browser/ui/webui:mojo_bindings",
+    "//xenon_overlay/resources:resources",
+    "//ui/webui",
+    "//mojo/public/cpp/bindings",
   ]
 }

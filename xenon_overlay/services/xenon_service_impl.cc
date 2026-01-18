@@ -6,6 +6,8 @@
 #include "services/network/public/cpp/simple_url_loader.h"
 #include "services/network/public/mojom/url_response_head.mojom.h"
 
+#include "services/network/public/cpp/wrapper_shared_url_loader_factory.h"
+
 namespace xenon {
 
 XenonServiceImpl::XenonServiceImpl(
@@ -34,23 +36,18 @@ void XenonServiceImpl::Ping(PingCallback callback) {
   resource_request->method = "GET";
   resource_request->credentials_mode = network::mojom::CredentialsMode::kOmit;
 
-  // SimpleURLLoader must be kept alive until the request completes.
-  // In a real service, you'd likely manage a set of active loaders.
-  // For this demo, we'll use a raw pointer and delete it in the callback (or use a SelfOwnedReceiver approach if the service was per-request).
-  // However, a safer way for a persistent service is to move the loader into the callback bound to the class.
-  
   std::unique_ptr<network::SimpleURLLoader> loader =
       network::SimpleURLLoader::Create(std::move(resource_request),
                                        MISSING_TRAFFIC_ANNOTATION);
   
   auto* loader_ptr = loader.get();
   
-  // We move 'loader' into the callback to keep it alive.
-  loader_ptr->DownloadToStringOfUnboundedSizeUntilCrashAndDie(
+  // Use DownloadToString with a reasonable limit (e.g. 1MB)
+  loader_ptr->DownloadToString(
       url_loader_factory_.get(),
       base::BindOnce(
           [](std::unique_ptr<network::SimpleURLLoader> loader,
-             PingCallback callback, std::unique_ptr<std::string> response_body) {
+             PingCallback callback, std::optional<std::string> response_body) {
             if (response_body) {
               std::string message = "Baidu page download success. Size: " +
                                     base::NumberToString(response_body->size());
@@ -59,7 +56,8 @@ void XenonServiceImpl::Ping(PingCallback callback) {
               std::move(callback).Run("Baidu page download failed.");
             }
           },
-          std::move(loader), std::move(callback)));
+          std::move(loader), std::move(callback)),
+      1024 * 1024 /* 1MB limit */);
 }
 
 }  // namespace xenon

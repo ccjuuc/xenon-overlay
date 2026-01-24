@@ -1,4 +1,7 @@
+import("//third_party/skia/modules/svg/svg.gni")
+
 source_set("browser") {
+  defines = []
   sources = [
     "xenon_browser_main_extra_parts.cc",
     "xenon_browser_main_extra_parts.h",
@@ -11,6 +14,8 @@ source_set("browser") {
     "ui/webui/xenon_page_handler.h",
     "ui/webui/xenon_webui_controller.cc",
     "ui/webui/xenon_webui_controller.h",
+    "ui/svg_image_source.cc",
+    "ui/svg_image_source.h",
   ]
 
   deps = [
@@ -28,5 +33,7 @@ source_set("browser") {
     "//xenon_overlay/resources:resources",
     "//ui/webui",
     "//mojo/public/cpp/bindings",
+    "//skia",
+    "//third_party/expat",
   ]
 }
